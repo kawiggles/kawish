@@ -69,7 +69,6 @@ pub const Binary = struct {
         }
 
         var status: i32 = undefined;
-
         const wait_result = posix.system.waitpid(pid, &status, 0);
         if (wait_result == -1) return error.WaitFailed;
 

@@ -1,7 +1,7 @@
 const std = @import("std");
 const builtin = @import("builtin");
 
-const Shell = @import("root.zig").Shell;
+const Shell = @import("shell.zig").Shell;
 
 pub fn main(init: std.process.Init) !u8 {
     const arena = init.arena;
