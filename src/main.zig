@@ -20,7 +20,11 @@ pub fn main(init: std.process.Init) !u8 {
     var stdout_file_writer: std.Io.File.Writer = .init(.stdout(), io, &stdout_buf);
     const stdout = &stdout_file_writer.interface;
 
-    var shell = try Shell.init(stdout, stdin, path, allocator, io);
+    var stderr_buf: [1024]u8 = undefined;
+    var stderr_file_writer: std.Io.File.Writer = .init(.stderr(), io, &stderr_buf);
+    const stderr = &stderr_file_writer.interface;
+
+    var shell = Shell.init(stdin, stdout, stderr, path, allocator, io);
     try shell.run();
 
     return 0;

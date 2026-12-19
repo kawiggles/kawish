@@ -11,25 +11,29 @@ const TokenType = parser.TokenType;
 pub const Shell = struct {
     const Self = @This();
     io: Io,
-    reader: *Io.Reader,
-    writer: *Io.Writer,
+    // The reader and writer are just the stdin and stdout interfaces
+    stdin: *Io.Reader,
+    stdout: *Io.Writer,
+    stderr: *Io.Writer,
     path: []const u8,
     cmd_cache: std.StringHashMap([]const u8),
     allocator: mem.Allocator,
 
     pub fn init(
-        writer: *Io.Writer,
-        reader: *Io.Reader,
+        stdin: *Io.Reader,
+        stdout: *Io.Writer,
+        stderr: *Io.Writer,
         path: []const u8,
         alloc: mem.Allocator,
         io: Io,
-    ) !Self {
+    ) Self {
         const cmd_cache: std.StringHashMap([]const u8) = .init(alloc);
 
         return .{ 
             .io = io,
-            .reader = reader,
-            .writer = writer,
+            .stdin = stdin,
+            .stdout = stdout,
+            .stderr = stderr,
             .path = path,
             .cmd_cache = cmd_cache,
             .allocator = alloc,
