@@ -29,7 +29,12 @@ pub const ParsedList = struct {
 
 fn lex(string: []u8) !std.ArrayList(Token) {
     var tokens: std.ArrayList(Token) = .empty;
-    var pos = 
+    var pos: usize = 0;
+
+    while (pos < string.len) {
+        switch () {
+        }
+    }
 
     return tokens;
 }
